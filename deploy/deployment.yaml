@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: health-toggle
-          image: quay.io/jtureov/health-toggle:latest
+          image: quay.io/jturenov/health-toggle:latest
           ports:
             - containerPort: 8080
           startupProbe:
