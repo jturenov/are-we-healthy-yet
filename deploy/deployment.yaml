@@ -19,21 +19,28 @@ spec:
           image: quay.io/jturenov/health-toggle:latest
           ports:
             - containerPort: 8080
+          env:
+            - name: STARTUP_SECONDS
+              value: "60"
+            - name: READY_DEFAULT
+              value: "true"
+            - name: LIVE_DEFAULT
+              value: "true"
           startupProbe:
             httpGet:
-              path: /healthz
+              path: /startupz
               port: 8080
-            failureThreshold: 30
-            periodSeconds: 2
+            periodSeconds: 5
+            failureThreshold: 24
           readinessProbe:
             httpGet:
-              path: /healthz
+              path: /readyz
               port: 8080
             periodSeconds: 5
             failureThreshold: 3
           livenessProbe:
             httpGet:
-              path: /healthz
+              path: /livez
               port: 8080
             periodSeconds: 5
             failureThreshold: 3
