@@ -1,0 +1,19 @@
+[project]
+name = "are-we-healthy-yet"
+version = "0.1.0"
+description = "Flask app demonstrating Kubernetes/OpenShift startup, readiness, and liveness probes"
+readme = "README.md"
+authors = [
+    { name = "Jolana Turenova", email = "jturenov@ibm.com" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "flask==3.1.0",
+]
+
+[project.scripts]
+are-we-healthy-yet = "are_we_healthy_yet:main"
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
