@@ -16,8 +16,8 @@ at runtime, so you can watch a cluster react to a pod going unhealthy.
 ## Run locally
 
 ```bash
-pip install -r requirements.txt
-python3 app.py
+uv sync
+uv run are-we-healthy-yet
 ```
 
 ```bash

@@ -2,11 +2,12 @@ FROM registry.access.redhat.com/ubi9/python-311:latest
 
 WORKDIR /opt/app-root/src
 
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
 
-COPY app.py .
+COPY pyproject.toml uv.lock README.md ./
+COPY src ./src
+RUN uv sync --locked --no-dev
 
 EXPOSE 8080
 
-CMD ["python3", "app.py"]
+CMD ["uv", "run", "--no-sync", "are-we-healthy-yet"]
